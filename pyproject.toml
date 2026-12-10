@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apiauthz"
+version = "1.0.0"
+description = "Give it the OpenAPI file and two user tokens: it replays every endpoint as anonymous, as each user and with forged tokens, and reports the OWASP API Top 10 authorisation flaws it can prove."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "api-security", "bola", "idor", "jwt", "owasp-api"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/APIAuthz"
+Issues = "https://github.com/BegdeBekir/APIAuthz/issues"
+
+[project.scripts]
+apiauthz = "apiauthz.cli:main"
+
+[tool.setuptools]
+packages = ["apiauthz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
