@@ -4,6 +4,10 @@
 
 **Give it the OpenAPI file and two user tokens: it replays every endpoint as anonymous, as each user and with forged tokens, and reports the OWASP API Top 10 authorisation flaws it can prove.**
 
+![APIAuthz — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Authorisation bugs are the top API risk and scanners rarely find them, because they need more than one identity.
 APIAuthz takes the endpoints from an OpenAPI 3 / Swagger 2 description (`--spec`, a URL, a file or a path on the
 target) or a list (`--endpoints`, e.g. from ContentHunter; ids in paths are turned into `{id}`), and identities as
